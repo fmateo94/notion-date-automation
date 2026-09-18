@@ -2,9 +2,9 @@ name: Daily Notion Date Update
 
 on:
   schedule:
-    # ~7:03 AM EDT (UTC-4) = 11:03 UTC (Mar–Nov)
-    # ~7:03 AM EST (UTC-5) = 12:03 UTC (Nov–Mar)
-    - cron: "3 11 * * *"
+    # ~2:03 AM EDT (UTC-4) = 06:03 UTC (Mar–Nov)
+    # ~2:03 AM EST (UTC-5) = 07:03 UTC (Nov–Mar)
+    - cron: "3 6 * * *"
   workflow_dispatch: # allows manual trigger from GitHub UI
 
 jobs:
