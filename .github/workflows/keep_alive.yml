@@ -12,10 +12,18 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
       - name: Keep alive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          git commit --allow-empty -m "chore: keep-alive [skip ci]"
-          git push
+          REPO="${{ github.repository }}"
+          BRANCH="${{ github.ref_name }}"
+          SHA=$(gh api "repos/$REPO/git/ref/heads/$BRANCH" --jq '.object.sha')
+          TREE=$(gh api "repos/$REPO/git/commits/$SHA" --jq '.tree.sha')
+          NEW_SHA=$(gh api "repos/$REPO/git/commits" \
+            -f message="chore: keep-alive [skip ci]" \
+            -f tree="$TREE" \
+            -f "parents[]=$SHA" \
+            --jq '.sha')
+          gh api "repos/$REPO/git/refs/heads/$BRANCH" \
+            -X PATCH -f sha="$NEW_SHA"
