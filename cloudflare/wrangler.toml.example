@@ -1,5 +1,0 @@
-# Only the parts to add to your existing wrangler.toml (if you deploy with
-# wrangler). Keep your Worker's own name, main and other settings.
-
-[triggers]
-crons = ["0 5,6 * * *"]   # UTC; the Worker acts only on the run that is 1 AM in Toronto

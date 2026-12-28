@@ -20,7 +20,12 @@ Copy the token. Don't put it in any file in this repo.
 
 ## 2. Add the code to your Worker
 
-In `worker.js`, copy the constants and the `torontoHour`, `dispatchWorkflow`
+**Deploying straight from this repo** (Workers & Pages > Import a
+repository, root directory `cloudflare`): nothing to copy.
+`cloudflare/wrangler.toml` points to `worker.js` and sets the schedule. Its
+`name` must match the Worker's name in Cloudflare.
+
+**Adding it to a Worker you already have:** in `worker.js`, copy the constants and the `torontoHour`, `dispatchWorkflow`
 and `scheduled` functions into your existing Worker. Then add `scheduled`
 to its export, next to `fetch`:
 
@@ -47,8 +52,9 @@ Settings >
 npx wrangler secret put GITHUB_TOKEN
 ```
 
-and add the `[triggers]` block from `wrangler.toml.example` to your
-`wrangler.toml`.
+The schedule is already in `cloudflare/wrangler.toml`, so a deploy from this
+repo sets it. If you copy the code into a different Worker, copy the
+`[triggers]` block into that Worker's own `wrangler.toml`.
 
 The cron is in UTC on purpose. It fires at 05:00 and 06:00 UTC, and the
 code only acts on the one that is 1 AM in Toronto, so daylight saving

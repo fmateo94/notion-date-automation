@@ -1,0 +1,15 @@
+# Cloudflare Worker config. Workers Builds reads this file from the
+# "cloudflare" root directory.
+#
+# name must match the Worker's name in the Cloudflare dashboard.
+name = "notion-date-automation"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The secret GITHUB_TOKEN is set in the dashboard (Settings > Variables and
+# Secrets) or with `npx wrangler secret put GITHUB_TOKEN`. Never put it here.
+
+[triggers]
+# UTC times. Fires at 05:00 and 06:00 UTC; worker.js acts only on the one
+# that is 1 AM in Toronto (06:00 in winter, 05:00 in summer).
+crons = ["0 5,6 * * *"]
