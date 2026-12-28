@@ -2,10 +2,12 @@ name: Daily Notion Date Update
 
 on:
   schedule:
-    # ~2:03 AM EDT (UTC-4) = 06:03 UTC (Mar–Nov)
-    # ~2:03 AM EST (UTC-5) = 07:03 UTC (Nov–Mar)
+    # Backup only. 06:03 UTC = 1:03 AM EST (Nov–Mar), 2:03 AM EDT (Mar–Nov).
+    # GitHub often starts scheduled runs late. The on-time 1 AM start comes
+    # from the Cloudflare Worker in cloudflare/ (via workflow_dispatch).
+    # Remove this schedule once the Worker's runs are confirmed.
     - cron: "3 6 * * *"
-  workflow_dispatch: # allows manual trigger from GitHub UI
+  workflow_dispatch: # manual trigger from the GitHub UI, and the Cloudflare Worker's nightly start
 
 jobs:
   update-dates:
