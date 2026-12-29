@@ -13,3 +13,8 @@ compatibility_date = "2026-11-01"
 # UTC times. Fires at 05:00 and 06:00 UTC; worker.js acts only on the one
 # that is 1 AM in Toronto (06:00 in winter, 05:00 in summer).
 crons = ["0 5,6 * * *"]
+
+# Keeps the Worker's logs (including each cron run and any GitHub error)
+# in the dashboard's Observability tab.
+[observability]
+enabled = true
