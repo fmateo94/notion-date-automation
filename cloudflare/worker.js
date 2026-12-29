@@ -61,5 +61,38 @@ async function scheduled(event, env, ctx) {
   ctx.waitUntil(dispatchWorkflow(env));
 }
 
+// Read-only check of the deployed Worker: visit /status on the Worker's URL.
+// It says whether GITHUB_TOKEN is saved and whether GitHub accepts it for this
+// workflow. It never shows the token and never starts a run.
+async function handleFetch(request, env) {
+  const { pathname } = new URL(request.url);
+  if (pathname !== "/status") {
+    return new Response("notion-date-automation trigger. Visit /status to check the setup.\n");
+  }
+  const tokenSaved = Boolean(env.GITHUB_TOKEN);
+  let githubStatus = null;
+  if (tokenSaved) {
+    const res = await fetch(
+      `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}`,
+      {
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "notion-date-automation-worker",
+        },
+      },
+    );
+    githubStatus = res.status;
+  }
+  const ok = tokenSaved && githubStatus === 200;
+  return Response.json({
+    ok,
+    token_saved: tokenSaved,
+    github_status: githubStatus, // 200 good, 401 wrong/expired token, 403/404 missing access
+    toronto_hour_now: torontoHour(),
+  });
+}
+
 // Stand-alone version, for a Worker that only does this job.
-export default { scheduled };
+export default { fetch: handleFetch, scheduled };

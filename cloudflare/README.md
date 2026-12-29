@@ -83,6 +83,17 @@ curl "http://localhost:8787/__scheduled?cron=manual"
 A new workflow_dispatch run should appear in the Actions tab within a few
 seconds. Note that this really runs the date update.
 
+### Check the deployed Worker
+
+Open the Worker's URL with `/status` on the end (Workers & Pages > your
+Worker shows the URL, ending in `workers.dev`). It shows:
+
+- `"token_saved": true` if the GITHUB_TOKEN secret is on the Worker
+- `"github_status": 200` if GitHub accepts the token for this workflow
+  (401 means wrong or expired, 403 or 404 means missing access)
+
+It never shows the token and never starts a run.
+
 ## 6. After it works
 
 Once a Worker-started run has gone through, the `schedule:` block in
